@@ -733,9 +733,6 @@
     /* ─────────────────────────────────────────
        CUSTOM CURSOR
     ───────────────────────────────────────── */
-    @media (pointer: fine) {
-      * { cursor: none !important; }
-    }
     .cursor {
       position: fixed; top: 0; left: 0; z-index: 9999;
       width: 7px; height: 7px;
@@ -881,8 +878,6 @@
   .tyi-visual{position:relative;min-height:420px;overflow:hidden;background:#1e1e1e}
   .tyi-visual::before{content:"";position:absolute;inset:0;background:url('Project/Stott St_Preston/images/Stott-V1.jpg') center/cover;filter:grayscale(15%);transform:scale(1.04);transition:transform 1.4s var(--ease)}
   .tyi.show .tyi-visual::before{transform:scale(1)}
-  .tyi-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,12,.7),rgba(12,12,12,0) 55%)}
-  .tyi-tag{position:absolute;z-index:1;left:1.6rem;bottom:1.5rem;font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.6)}
   .tyi-body{padding:clamp(2rem,4.5vw,3.6rem);display:flex;flex-direction:column;justify-content:center}
   .tyi-kicker{font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
   .tyi-title{font-family:var(--sans);font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:200;letter-spacing:-.03em;line-height:1;text-transform:uppercase;color:var(--white)}
@@ -892,9 +887,9 @@
   .tyi-list li{display:flex;gap:1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--rule);font-size:.78rem;letter-spacing:.04em;color:rgba(255,255,255,.85)}
   .tyi-list li span{font-size:.62rem;font-weight:600;letter-spacing:.2em;color:var(--muted)}
   .tyi-actions{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap}
-  .tyi-cta{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--white);text-decoration:none;padding:.95rem 2.2rem;transition:opacity .3s,gap .3s var(--ease)}
+  .tyi-cta{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--white);text-decoration:none;padding:.95rem 2.2rem;transition:opacity .3s}
   .tyi:focus{outline:none}
-  .tyi-cta:hover{opacity:.85;gap:1.2rem}
+  .tyi-cta:hover{opacity:.85}
   .tyi-cta:focus-visible{outline:1px solid rgba(255,255,255,.5);outline-offset:4px}
   .tyi-later{background:none;border:none;font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);cursor:pointer;transition:color .3s;padding:0}
   .tyi-later:hover{color:var(--white)}
@@ -924,10 +919,6 @@
   <div id="intro">
     <div id="introText">TZARCHI</div>
   </div>
-
-  <!-- Custom cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
 
   <!-- ═══════════════════════════════════
        MOBILE NAV
@@ -1725,7 +1716,6 @@
   <div class="tyi-overlay" id="tyiOverlay"></div>
   <aside class="tyi" id="tyi" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="tyiTitle" aria-hidden="true">
     <div class="tyi-visual">
-      <span class="tyi-tag">Stott St · Preston VIC</span>
     </div>
     <div class="tyi-body">
       <p class="tyi-kicker">Free Feasibility Study</p>
