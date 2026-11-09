@@ -878,14 +878,43 @@
   .tyi-visual{position:relative;min-height:420px;overflow:hidden;background:#1e1e1e}
   .tyi-visual::before{content:"";position:absolute;inset:0;background:url('Project/Stott St_Preston/images/Stott-V1.jpg') center/cover;filter:grayscale(15%);transform:scale(1.04);transition:transform 1.4s var(--ease)}
   .tyi.show .tyi-visual::before{transform:scale(1)}
-  .tyi-body{padding:clamp(2rem,4.5vw,3.6rem);display:flex;flex-direction:column;justify-content:center}
+  .tyi-body{padding:clamp(2rem,4vw,3.2rem);max-height:calc(100svh - 48px);overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-start;justify-content:safe center}
   .tyi-kicker{font-size:.65rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
-  .tyi-title{font-family:var(--sans);font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:200;letter-spacing:-.03em;line-height:1;text-transform:uppercase;color:var(--white)}
+  .tyi-title{white-space:nowrap;font-family:var(--sans);font-size:clamp(1.55rem,2.7vw,2.4rem);font-weight:200;letter-spacing:-.03em;line-height:1;text-transform:uppercase;color:var(--white)}
   .tyi-title em{font-style:normal;font-weight:200}
-  .tyi-text{margin-top:1.4rem;font-size:.85rem;line-height:1.75;color:var(--pale);max-width:36ch}
-  .tyi-list{list-style:none;margin:1.8rem 0 2.2rem;padding:0;border-top:1px solid var(--rule)}
-  .tyi-list li{display:flex;gap:1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid var(--rule);font-size:.78rem;letter-spacing:.04em;color:rgba(255,255,255,.85)}
-  .tyi-list li span{font-size:.62rem;font-weight:600;letter-spacing:.2em;color:var(--muted)}
+  .tyi-top{display:flex;justify-content:flex-end;margin-bottom:.6rem;align-items:baseline;gap:1rem;padding-right:2.4rem}
+  .tyi-top .tyi-kicker{margin-bottom:1.2rem}
+  .tyi-lang{background:none;border:none;padding:0;cursor:pointer;font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.35);transition:color .3s}
+  .tyi-lang:hover{color:var(--white)}
+  .tyi-form{margin:1.6rem 0 0;display:grid;gap:1.3rem;position:relative}
+  .tyi [hidden]{display:none !important}
+  #tyiChips{display:grid;gap:1.3rem}
+  .tyi-field{display:block}
+  .tyi-flabel{display:block;font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:.35rem}
+  .tyi-field-addr .tyi-flabel{font-size:.72rem;color:var(--white)}
+  .tyi-q .tyi-flabel{font-size:.58rem;font-weight:400;letter-spacing:.16em;color:var(--muted)}
+  .tyi-input{width:100%;font-family:var(--sans);font-size:.95rem;font-weight:300;color:var(--white);background:transparent;border:none;border-bottom:1px solid var(--rule);padding:.55rem 0;border-radius:0;outline:none;transition:border-color .3s}
+  .tyi-input::placeholder{color:#4a4a46}
+  .tyi-input:focus{border-bottom-color:rgba(255,255,255,.6)}
+  .tyi-field-addr .tyi-input{font-size:1.05rem}
+  .tyi-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.4rem}
+  .tyi-span2{grid-column:1 / -1}
+  .tyi-fine.is-warn{color:#c9c9c4}
+  .tyi-cta{border:none;cursor:pointer}
+  .tyi-cta:disabled{opacity:.5;cursor:default}
+  .tyi-done{padding:2rem 0 .5rem}
+  .tyi-done-title{font-size:1.15rem;font-weight:300;letter-spacing:.02em;text-transform:uppercase;margin-bottom:.8rem}
+  .tyi-done-text{font-size:.85rem;line-height:1.75;color:var(--pale);margin-bottom:1.8rem;max-width:38ch}
+  .tyi-done .tyi-later{text-decoration:none}
+  .tyi-q{border:0;margin:0;padding:0;min-width:0}
+  .tyi-q legend{padding:0;margin-bottom:.75rem;font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:.7rem}
+  .tyi-q.main legend{font-size:.72rem;color:var(--white)}
+  .tyi-q legend small{font-size:.58rem;font-weight:400;letter-spacing:.16em;color:var(--muted)}
+  .tyi-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .tyi-chip{font-family:var(--sans);font-size:.78rem;font-weight:300;letter-spacing:.02em;color:rgba(255,255,255,.8);background:transparent;border:1px solid var(--rule);padding:.55rem 1rem;cursor:pointer;transition:border-color .25s,background .25s,color .25s}
+  .tyi-chip:hover{border-color:rgba(255,255,255,.45);color:var(--white)}
+  .tyi-chip[aria-pressed="true"]{background:var(--white);border-color:var(--white);color:var(--ink);font-weight:400}
+  .tyi-q.main .tyi-chip{font-size:.85rem;padding:.7rem 1.15rem}
   .tyi-actions{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap}
   .tyi-cta{display:inline-flex;align-items:center;gap:.8rem;font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--white);text-decoration:none;padding:.95rem 2.2rem;transition:opacity .3s}
   .tyi:focus{outline:none}
@@ -897,11 +926,13 @@
   .tyi-close:hover{color:var(--white)}
   .tyi-close::before,.tyi-close::after{content:"";position:absolute;left:9px;top:17px;width:18px;height:1px;background:currentColor}
   .tyi-close::before{transform:rotate(45deg)}.tyi-close::after{transform:rotate(-45deg)}
-  .tyi-fine{margin-top:1.4rem;font-size:.62rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .tyi-fine{margin-top:1.1rem;font-size:.62rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
   @media(max-width:768px){
     .tyi{grid-template-columns:1fr;top:auto;bottom:0;left:0;width:100%;max-height:92svh;overflow-y:auto;border-width:1px 0 0;transform:translateY(30px)}
     .tyi.show{transform:translateY(0)}
-    .tyi-visual{min-height:160px}
+    .tyi-visual{min-height:120px}
+    .tyi-body{max-height:none;overflow:visible}
+    .tyi-grid{grid-template-columns:1fr}
   }
   </style>
   <!-- Google Analytics 4 -->
@@ -932,7 +963,7 @@
       <li><a href="#contact"  onclick="closeMob()">Contact</a></li>
       <li><a href="https://my.tzarchi.com.au/login" onclick="closeMob()">Login</a></li>
     </ul>
-    <a href="https://check.tzarchi.com.au" target="_blank" rel="noopener" class="mob-cta" onclick="closeMob()">Start Your Project</a>
+    <a href="#start-your-idea" class="mob-cta" data-open-idea onclick="closeMob()">Start Your Idea</a>
     <div class="mob-footer">TZ Architecture Pty Ltd · Box Hill VIC 3128 · info@tzarchi.com.au</div>
   </div>
 
@@ -953,7 +984,7 @@
     </nav>
 
     <div class="nav-right">
-      <a href="https://check.tzarchi.com.au" target="_blank" rel="noopener" class="nav-cta">Start Your Project</a>
+      <a href="#start-your-idea" class="nav-cta" data-open-idea>Start Your Idea</a>
 
       <button class="burger" onclick="openMob()" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -1712,62 +1743,193 @@
   </script>
 
 
-  <!-- ── TEST YOUR IDEA POPUP (shows after 30s, suppressed 7 days after dismiss) ── -->
+  <!-- ── START YOUR IDEA POPUP (shows after 30s, suppressed 7 days after dismiss / submit) ── -->
   <div class="tyi-overlay" id="tyiOverlay"></div>
   <aside class="tyi" id="tyi" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="tyiTitle" aria-hidden="true">
-    <div class="tyi-visual">
-    </div>
+    <div class="tyi-visual"></div>
     <div class="tyi-body">
-      <p class="tyi-kicker">Free Feasibility Study</p>
-      <h2 class="tyi-title" id="tyiTitle">Test Your<br><em>Idea</em></h2>
-      <p class="tyi-text">Extension, granny flat, subdivision or a new build — find out what your site can realistically support before you spend on drawings.</p>
-      <ul class="tyi-list">
-        <li><span>01</span>Zoning &amp; overlay check for your address</li>
-        <li><span>02</span>Key planning &amp; NCC constraints flagged</li>
-        <li><span>03</span>Free · about 2 minutes</li>
-      </ul>
-      <div class="tyi-actions">
-        <a class="tyi-cta" id="tyiCta" href="https://check.tzarchi.com.au/?utm_source=tzarchi&amp;utm_medium=popup&amp;utm_campaign=test_your_idea" target="_blank" rel="noopener">Check my address <span>→</span></a>
-        <button type="button" class="tyi-later" id="tyiLater">Maybe later</button>
+      <div class="tyi-top"><button type="button" class="tyi-lang" id="tyiLang">中文</button></div>
+      <h2 class="tyi-title" id="tyiTitle">Start Your <em>Idea</em></h2>
+
+      <form class="tyi-form" id="tyiFormEl" novalidate>
+        <label class="tyi-field tyi-field-addr">
+          <span class="tyi-flabel" data-i18n="addr">Site address</span>
+          <input class="tyi-input" id="tyiAddr" name="address" type="text" autocomplete="street-address" required>
+        </label>
+        <div id="tyiChips"></div>
+        <fieldset class="tyi-q">
+          <legend data-i18n="contact">Your details</legend>
+          <div class="tyi-grid">
+            <label class="tyi-field"><span class="tyi-flabel" data-i18n="name">Name</span><input class="tyi-input" id="tyiName" name="name" type="text" autocomplete="name" required></label>
+            <label class="tyi-field"><span class="tyi-flabel" data-i18n="phone">Phone</span><input class="tyi-input" id="tyiPhone" name="phone" type="tel" autocomplete="tel"></label>
+            <label class="tyi-field tyi-span2"><span class="tyi-flabel" data-i18n="email">Email</span><input class="tyi-input" id="tyiEmail" name="email" type="email" autocomplete="email" required></label>
+          </div>
+        </fieldset>
+        <input type="text" name="_honey" id="tyiHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <div class="tyi-actions">
+          <button type="submit" class="tyi-cta" id="tyiCta"><span data-i18n="cta">Submit your idea</span> <span>→</span></button>
+        </div>
+        <p class="tyi-fine" id="tyiHint" aria-live="polite"></p>
+      </form>
+
+      <div class="tyi-done" id="tyiDone" hidden>
+        <p class="tyi-done-title" data-i18n="doneT">Thank you — we've got it.</p>
+        <p class="tyi-done-text" data-i18n="doneP">Our team will review your site and get back to you within 1–2 business days.</p>
+        <a class="tyi-later" id="tyiCheck" href="https://check.tzarchi.com.au/?utm_source=tzarchi&amp;utm_medium=popup&amp;utm_campaign=start_your_idea" target="_blank" rel="noopener"><span data-i18n="doneL">Meanwhile, run the instant check</span> →</a>
       </div>
-      <p class="tyi-fine">No obligation · Melbourne, VIC</p>
     </div>
     <button type="button" class="tyi-close" id="tyiClose" aria-label="Close"></button>
   </aside>
 
   <script>
-  // ── TEST YOUR IDEA POPUP ──
+  // ── START YOUR IDEA POPUP ──
   (function () {
     var KEY = 'tyi_dismissed_at', DELAY = 30000, SUPPRESS = 7 * 24 * 60 * 60 * 1000;
+    var TO = 'info@tzarchi.com.au';
+    var ENDPOINT = 'https://formsubmit.co/ajax/' + TO;     // FormSubmit: first submission sends an activation email to TO
     var box = document.getElementById('tyi'), ov = document.getElementById('tyiOverlay');
     if (!box) return;
     var ga = function (n, p) { if (window.gtag) gtag('event', n, p || {}); };
+    var force = /[?&]tyi=1/.test(location.search);          // ?tyi=1 → show after 1s, ignore 7-day rule (testing)
     var last = 0;
     try { last = parseInt(localStorage.getItem(KEY) || '0', 10); } catch (e) {}
-    if (/[?&]tyi=1/.test(location.search)) last = 0;        // ?tyi=1 forces it for testing
-    if (last && Date.now() - last < SUPPRESS) return;
-    var DELAY_MS = /[?&]tyi=1/.test(location.search) ? 1000 : DELAY;
+    var auto = force || !(last && Date.now() - last < SUPPRESS);   // 7-day rule only limits the automatic 30s popup
     function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
-    function open() {
-      box.classList.add('show'); ov.classList.add('show');
-      box.setAttribute('aria-hidden', 'false');
-      ga('popup_view', { popup: 'test_your_idea' });
+    var timer;
+    function open(source) {
+      clearTimeout(timer);
+      if (box.classList.contains('show')) return;
+      box.classList.add('show'); ov.classList.add('show'); box.setAttribute('aria-hidden', 'false');
+      ga('popup_view', { popup: 'start_your_idea', source: source || 'auto_30s' });
       setTimeout(function () { box.focus({ preventScroll: true }); }, 400);
     }
     function close(how) {
-      box.classList.remove('show'); ov.classList.remove('show');
-      box.setAttribute('aria-hidden', 'true');
-      remember(); ga('popup_dismiss', { popup: 'test_your_idea', method: how });
+      box.classList.remove('show'); ov.classList.remove('show'); box.setAttribute('aria-hidden', 'true');
+      remember(); if (how) ga('popup_dismiss', { popup: 'start_your_idea', method: how });
     }
-    setTimeout(open, DELAY_MS);
+    if (auto) timer = setTimeout(function () { open('auto_30s'); }, force ? 1000 : DELAY);
+    // "Start Your Idea" buttons (nav + mobile menu) open the popup any time
+    document.querySelectorAll('[data-open-idea]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        ga('start_project_click', { link_text: a.textContent.trim(), target: 'popup' });
+        open(a.classList.contains('mob-cta') ? 'mobile_menu' : 'nav_button');
+      });
+    });
+    if (location.hash === '#start-your-idea') setTimeout(function () { open('link'); }, 600);   // shareable link
     document.getElementById('tyiClose').addEventListener('click', function () { close('close'); });
-    document.getElementById('tyiLater').addEventListener('click', function () { close('later'); });
     ov.addEventListener('click', function () { close('overlay'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('show')) close('esc'); });
-    document.getElementById('tyiCta').addEventListener('click', function () {
-      ga('popup_cta_click', { popup: 'test_your_idea' }); remember();
-      box.classList.remove('show'); ov.classList.remove('show');
+
+    var Q = [
+      { k: 'intent', main: true, en: 'What are you planning?', zh: '你想做什么？', opts: [
+        ['renovate','Renovate','翻新'], ['extend','Extend','加建'], ['knockdown_rebuild','Knockdown rebuild','拆建重建'],
+        ['multi_unit','Multi-unit development','开发多套'], ['pre_purchase','Pre-purchase check','买地前评估'] ] },
+      { k: 'timing', en: 'When do you want to start?', zh: '打算什么时候动', opts: [
+        ['3m','Within 3 months','3 个月内'], ['6m','Within 6 months','半年内'], ['12m_plus','12 months +','一年以上'] ] },
+      { k: 'budget', en: 'Budget', zh: '预算范围', opts: [
+        ['lt_80k','Under $80k','8 万以下'], ['80_150k','$80–150k','8–15 万'], ['150_500k','$150–500k','15–50 万'],
+        ['500k_1m','$500k–1M','50–100 万'], ['gt_1m','$1M +','100 万以上'] ] },
+      { k: 'land', en: 'The site', zh: '这块地', opts: [
+        ['own','I own it','已持有'], ['buying','Planning to buy','打算买'], ['researching','Just researching','在研究'] ] }
+    ];
+    var T = {
+      en: { title:'Start Your <em>Idea</em>', addr:'Site address', addrPh:'e.g. 12 Smith St, Box Hill VIC',
+            contact:'Your details', name:'Name', phone:'Phone', email:'Email', optional:'Optional',
+            cta:'Submit your idea', later:'Maybe later', sending:'Sending…',
+            need:'Please add: ', fAddr:'address', fIntent:'what you’re planning', fName:'name', fEmail:'a valid email',
+            ready:'We reply within 1–2 business days', err:'Couldn’t send right now — please email info@tzarchi.com.au or call 0416 517 588.',
+            doneT:'Thank you — we’ve got it.', doneP:'Our team will review your site and get back to you within 1–2 business days.', doneL:'Meanwhile, run the instant check' },
+      zh: { title:'开启你的<em>想法</em>', addr:'项目地址', addrPh:'例如 12 Smith St, Box Hill VIC',
+            contact:'联系方式', name:'姓名', phone:'电话', email:'邮箱', optional:'选填',
+            cta:'提交你的想法', later:'稍后再说', sending:'发送中…',
+            need:'还需要填写：', fAddr:'地址', fIntent:'你想做什么', fName:'姓名', fEmail:'正确的邮箱',
+            ready:'我们会在 1–2 个工作日内回复', err:'暂时发送失败，请发邮件到 info@tzarchi.com.au 或致电 0416 517 588。',
+            doneT:'谢谢，我们已收到。', doneP:'我们会查看你的地块，并在 1–2 个工作日内联系你。', doneL:'现在也可以先做即时评估' }
+    };
+    var lang = 'en', sel = {}, tried = false;
+    var chips = document.getElementById('tyiChips'), hint = document.getElementById('tyiHint'), form = document.getElementById('tyiFormEl');
+    var $ = function (id) { return document.getElementById(id); };
+    function label(q, v) { var o = q.opts.filter(function (x) { return x[0] === v; })[0]; return o ? o[1] + ' / ' + o[2] : ''; }
+    function renderChips() {
+      chips.innerHTML = '';
+      Q.forEach(function (q) {
+        var fs = document.createElement('fieldset'); fs.className = 'tyi-q' + (q.main ? ' main' : '');
+        var lg = document.createElement('legend'); lg.textContent = q[lang];
+        if (!q.main) { var sm = document.createElement('small'); sm.textContent = T[lang].optional; lg.appendChild(sm); }
+        var wrap = document.createElement('div'); wrap.className = 'tyi-chips';
+        q.opts.forEach(function (o) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'tyi-chip';
+          b.textContent = lang === 'zh' ? o[2] : o[1];
+          b.setAttribute('aria-pressed', sel[q.k] === o[0] ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            sel[q.k] = sel[q.k] === o[0] && !q.main ? undefined : o[0];
+            if (q.main) ga('popup_select', { popup: 'start_your_idea', intent: o[0] });
+            renderChips(); check();
+          });
+          wrap.appendChild(b);
+        });
+        fs.appendChild(lg); fs.appendChild(wrap); chips.appendChild(fs);
+      });
+    }
+    function missing() {
+      var m = [], t = T[lang];
+      if (!$('tyiAddr').value.trim()) m.push(t.fAddr);
+      if (!sel.intent) m.push(t.fIntent);
+      if (!$('tyiName').value.trim()) m.push(t.fName);
+      if (!/^\S+@\S+\.\S+$/.test($('tyiEmail').value.trim())) m.push(t.fEmail);
+      return m;
+    }
+    function check() {
+      var m = missing();
+      hint.classList.toggle('is-warn', tried && m.length > 0);
+      hint.textContent = (tried && m.length) ? T[lang].need + m.join(lang === 'zh' ? '、' : ', ') : T[lang].ready;
+      return m.length === 0;
+    }
+    function applyLang() {
+      box.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-i18n')]; });
+      $('tyiTitle').innerHTML = T[lang].title;
+      $('tyiAddr').placeholder = T[lang].addrPh;
+      $('tyiLang').textContent = lang === 'zh' ? 'EN' : '中文';
+      renderChips(); check();
+    }
+    $('tyiLang').addEventListener('click', function () { lang = lang === 'zh' ? 'en' : 'zh'; applyLang(); });
+    form.addEventListener('input', check);
+    applyLang();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); tried = true;
+      if (!check()) return;
+      if ($('tyiHoney').value) return;                       // bot
+      var btn = $('tyiCta'), txt = btn.querySelector('[data-i18n]');
+      btn.disabled = true; txt.textContent = T[lang].sending;
+      var data = {
+        _subject: 'Start Your Idea — ' + label(Q[0], sel.intent).split(' / ')[0] + ' — ' + $('tyiAddr').value.trim(),
+        _template: 'table', _captcha: 'false', _replyto: $('tyiEmail').value.trim(),
+        Address: $('tyiAddr').value.trim(),
+        Planning: label(Q[0], sel.intent),
+        Timing: label(Q[1], sel.timing) || '—',
+        Budget: label(Q[2], sel.budget) || '—',
+        Site: label(Q[3], sel.land) || '—',
+        Name: $('tyiName').value.trim(),
+        Email: $('tyiEmail').value.trim(),
+        Phone: $('tyiPhone').value.trim() || '—',
+        Language: lang === 'zh' ? '中文' : 'English',
+        Page: location.href
+      };
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw j; return j; }); })
+        .then(function () {
+          ga('generate_lead', { form: 'start_your_idea_popup', intent: sel.intent, timing: sel.timing || '', budget: sel.budget || '', land: sel.land || '' });
+          form.hidden = true; $('tyiDone').hidden = false; remember();
+        })
+        .catch(function () {
+          btn.disabled = false; txt.textContent = T[lang].cta;
+          hint.classList.add('is-warn'); hint.textContent = T[lang].err;
+          ga('popup_submit_error', { popup: 'start_your_idea' });
+        });
     });
+    $('tyiCheck').addEventListener('click', function () { ga('start_project_click', { link_text: 'popup_instant_check' }); close(); });
   })();
   </script>
 </body>
